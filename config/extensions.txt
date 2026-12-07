@@ -18,6 +18,7 @@ k--kato.docomment
 laravel.vscode-laravel
 liuchao.go-struct-tag
 matthewpi.caddyfile-support
+mblode.twig-language-2
 mhutchie.git-graph
 mrmlnc.vscode-json5
 ms-azuretools.vscode-containers

@@ -289,6 +289,22 @@ function Remove-AllExtensions {
     Write-Host 'All extensions removed.' -ForegroundColor $script:Green
 }
 
+function Remove-UserSettings {
+    $settingsPath = Join-Path $env:APPDATA 'Code\User\settings.json'
+    $settingsItem = Get-Item -LiteralPath $settingsPath -Force -ErrorAction SilentlyContinue
+    if (-not $settingsItem) {
+        Write-Host 'VS Code user settings are already absent.' -ForegroundColor $script:Yellow
+        return
+    }
+    if ($settingsItem.PSIsContainer) { throw "Extensions were removed, but settings path is not a file: $settingsPath" }
+    try {
+        Remove-Item -LiteralPath $settingsPath -Force -ErrorAction Stop
+    } catch {
+        throw "Extensions were removed, but VS Code settings could not be reset: $settingsPath. $($_.Exception.Message)"
+    }
+    Write-Host "Removed VS Code user settings: $settingsPath" -ForegroundColor $script:Green
+}
+
 function Install-Profile {
     param([switch]$ApplySettings)
     $extensions = @(Get-Content -LiteralPath (Join-Path $script:ConfigDirectory 'extensions.txt') | ForEach-Object { $_.Trim() } | Where-Object { $_ -and -not $_.StartsWith('#') })
@@ -452,7 +468,7 @@ try {
     switch ($operation) {
         1 { Remove-AllExtensions; Install-Profile -ApplySettings }
         2 { Install-Profile }
-        3 { Remove-AllExtensions }
+        3 { Remove-AllExtensions; Remove-UserSettings }
         4 { Reset-VSCode }
         5 { Update-Profiles }
     }

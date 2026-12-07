@@ -1,5 +1,4 @@
 {
-    "workbench.iconTheme": "material-icon-theme",
     "background.editor": {
         "useFront": false,
         "style": {
@@ -14,6 +13,7 @@
         "interval": 0,
         "random": false
     },
+    "security.workspace.trust.enabled": false,
     "files.autoSave": "afterDelay",
     "editor.stickyScroll.enabled": false,
     "editor.unicodeHighlight.nonBasicASCII": false,
@@ -89,5 +89,11 @@
         "editor.defaultFormatter": "ms-python.black-formatter"
     },
     "window.menuBarVisibility": "compact",
-    "go.toolsManagement.autoUpdate": true
+    "go.toolsManagement.autoUpdate": true,
+    "workbench.startupEditor": "none",
+    "[php]": {
+        "editor.defaultFormatter": "DEVSENSE.phptools-vscode"
+    },
+    "workbench.iconTheme": "material-icon-theme",
+    "chat.agent.enabled": false
 }

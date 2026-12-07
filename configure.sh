@@ -176,6 +176,19 @@ remove_all_extensions() {
     printf '%sAll extensions removed.%s\n' "$green" "$reset"
 }
 
+remove_user_settings() {
+    local settings_path="${XDG_CONFIG_HOME:-$HOME/.config}/Code/User/settings.json"
+    if [[ ! -e "$settings_path" && ! -L "$settings_path" ]]; then
+        printf '%sVS Code user settings are already absent.%s\n' "$yellow" "$reset"
+        return 0
+    fi
+    if ! rm -f -- "$settings_path"; then
+        printf '%sError:%s extensions were removed, but VS Code settings could not be reset: %s\n' "$red" "$reset" "$settings_path" >&2
+        return 1
+    fi
+    printf '%sRemoved VS Code user settings:%s %s\n' "$green" "$reset" "$settings_path"
+}
+
 reset_vscode() {
     local target answer
     local -a targets=() existing_targets=()
@@ -404,7 +417,7 @@ update_profiles() {
 case "$operation" in
     1) remove_all_extensions && install_profile true ;;
     2) install_profile false ;;
-    3) remove_all_extensions ;;
+    3) remove_all_extensions && remove_user_settings ;;
     4) reset_vscode ;;
     5) update_profiles ;;
 esac
