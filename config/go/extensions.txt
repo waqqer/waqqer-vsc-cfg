@@ -1,0 +1,15 @@
+﻿ecmel.vscode-html-css
+github.github-vscode-theme
+golang.go
+jinliming2.vscode-go-template
+liuchao.go-struct-tag
+ms-vscode.powershell
+oderwat.indent-rainbow
+pkief.material-icon-theme
+ritwickdey.liveserver
+task.vscode-task
+yzhang.markdown-all-in-one
+naumovs.color-highlight
+usernamehw.errorlens
+matthewpi.caddyfile-support
+redis.redis-for-vscode

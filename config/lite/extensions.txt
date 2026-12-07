@@ -22,3 +22,6 @@ typescriptteam.native-preview
 usernamehw.errorlens
 xabikos.javascriptsnippets
 zainchen.json
+task.vscode-task
+yzhang.markdown-all-in-one
+matthewpi.caddyfile-support

@@ -1,0 +1,17 @@
+﻿batisteo.vscode-django
+bigonesystems.django
+ecmel.vscode-html-css
+github.github-vscode-theme
+ms-python.debugpy
+ms-python.python
+ms-python.vscode-pylance
+ms-python.vscode-python-envs
+naumovs.color-highlight
+oderwat.indent-rainbow
+pkief.material-icon-theme
+ritwickdey.liveserver
+task.vscode-task
+yzhang.markdown-all-in-one
+usernamehw.errorlens
+matthewpi.caddyfile-support
+redis.redis-for-vscode
