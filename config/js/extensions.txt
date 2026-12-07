@@ -16,3 +16,8 @@ matthewpi.caddyfile-support
 prisma.prisma
 redis.redis-for-vscode
 xabikos.javascriptsnippets
+pranaygp.vscode-css-peek
+monish.regexsnippets
+chrmarti.regex
+wix.vscode-import-cost
+formulahendry.code-runner

@@ -49,3 +49,7 @@ usernamehw.errorlens
 visualstudiotoolsforunity.vstuc
 xabikos.javascriptsnippets
 zainchen.json
+pranaygp.vscode-css-peek
+monish.regexsnippets
+chrmarti.regex
+wix.vscode-import-cost

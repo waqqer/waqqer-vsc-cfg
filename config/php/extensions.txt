@@ -17,3 +17,8 @@ usernamehw.errorlens
 bradlc.vscode-tailwindcss
 matthewpi.caddyfile-support
 redis.redis-for-vscode
+pranaygp.vscode-css-peek
+monish.regexsnippets
+chrmarti.regex
+wix.vscode-import-cost
+formulahendry.code-runner

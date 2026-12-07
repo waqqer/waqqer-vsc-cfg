@@ -4,7 +4,6 @@ devsense.phptools-vscode
 devsense.profiler-php-vscode
 dsznajder.es7-react-js-snippets
 ecmel.vscode-html-css
-formulahendry.code-runner
 github.github-vscode-theme
 hwencc.html-tag-wrapper
 laravel.vscode-laravel
@@ -25,3 +24,8 @@ zainchen.json
 task.vscode-task
 yzhang.markdown-all-in-one
 matthewpi.caddyfile-support
+pranaygp.vscode-css-peek
+monish.regexsnippets
+chrmarti.regex
+wix.vscode-import-cost
+formulahendry.code-runner
