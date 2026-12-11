@@ -14,6 +14,14 @@ Run the entry point for your operating system from this repository:
 ./configure.sh
 ```
 
+To start the Windows setup directly from PowerShell, run the bootstrap command:
+
+```powershell
+irm https://raw.githubusercontent.com/waqqer/waqqer-vsc-cfg/main/install.ps1 | iex
+```
+
+With Git installed, the bootstrap clones the project to `$HOME\waqqer-vsc-cfg` on first run and reuses that checkout later. Without Git, it runs a temporary copy; `Update profiles` requires a Git clone. To pass the optional configure flags through the bootstrap, set `VSC_CONFIGURE_DEBUG=1` for `-d` and `VSC_CONFIGURE_PATH` to the VS Code installation directory for `-p` before running the command.
+
 The menu offers clean install, install a profile, delete all extensions, reset VS Code user data, and profile management. Profiles are read from `config/`: `full` uses the files directly in that directory; named profiles use subdirectories such as `config/lite/`.
 
 Clean install applies both the selected extensions and `settings.json`. Install adds the selected extensions and leaves the current user settings unchanged.
