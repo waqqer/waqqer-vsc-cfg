@@ -309,6 +309,13 @@ function Install-Profile {
     param([switch]$ApplySettings)
     $extensions = @(Get-Content -LiteralPath (Join-Path $script:ConfigDirectory 'extensions.txt') | ForEach-Object { $_.Trim() } | Where-Object { $_ -and -not $_.StartsWith('#') })
     Write-Host "`nINSTALL  Profile '$script:Profile'  |  $($extensions.Count) extensions" -ForegroundColor $script:Cyan
+    if ($ApplySettings) {
+        Stop-IfCancelled
+        $userDirectory = Join-Path $env:APPDATA 'Code\User'
+        New-Item -ItemType Directory -Force -Path $userDirectory -ErrorAction Stop | Out-Null
+        Copy-Item -LiteralPath (Join-Path $script:ConfigDirectory 'settings.json') -Destination (Join-Path $userDirectory 'settings.json') -Force -ErrorAction Stop
+        Write-Host "  $([char]0x2022) Applied profile settings.json" -ForegroundColor $script:Cyan
+    }
     for ($i = 0; $i -lt $extensions.Count; $i++) {
         Stop-IfCancelled
         $extension = $extensions[$i]
@@ -323,9 +330,6 @@ function Install-Profile {
         if ($status -ne 0) { throw "Failed to install profile '$script:Profile'. VS Code reported one or more extension failures." }
     }
     if ($ApplySettings) {
-        $userDirectory = Join-Path $env:APPDATA 'Code\User'
-        New-Item -ItemType Directory -Force -Path $userDirectory | Out-Null
-        Copy-Item -LiteralPath (Join-Path $script:ConfigDirectory 'settings.json') -Destination (Join-Path $userDirectory 'settings.json') -Force
         Write-Host "Profile '$script:Profile' installed successfully with settings." -ForegroundColor $script:Green
     } else {
         Write-Host "Profile '$script:Profile' installed successfully. Settings were left unchanged." -ForegroundColor $script:Green

@@ -233,6 +233,12 @@ install_profile() {
     mapfile -t extensions < <(sed 's/\r$//' "$config_dir/extensions.txt" | sed '/^[[:space:]]*$/d; /^[[:space:]]*#/d')
     total=${#extensions[@]}
     printf '\n%sINSTALL  Profile "%s"  |  %d extensions%s\n' "$cyan" "$profile" "$total" "$reset"
+    user_dir="${XDG_CONFIG_HOME:-$HOME/.config}/Code/User"
+    if [[ "$apply_settings" == true ]]; then
+        mkdir -p -- "$user_dir" || { printf '%sError:%s cannot create settings directory: %s\n' "$red" "$reset" "$user_dir" >&2; return 1; }
+        cp -- "$config_dir/settings.json" "$user_dir/settings.json" || { printf '%sError:%s failed to copy profile settings.\n' "$red" "$reset" >&2; return 1; }
+        printf '  %s\u2022 Applied profile settings.json%s\n' "$cyan" "$reset"
+    fi
     local -a install_args=()
     for ext in "${extensions[@]}"; do
         ((index+=1))
@@ -251,10 +257,7 @@ install_profile() {
             return 1
         fi
     fi
-    user_dir="${XDG_CONFIG_HOME:-$HOME/.config}/Code/User"
     if [[ "$apply_settings" == true ]]; then
-        mkdir -p -- "$user_dir" || { printf '%sError:%s cannot create settings directory: %s\n' "$red" "$reset" "$user_dir" >&2; return 1; }
-        cp -- "$config_dir/settings.json" "$user_dir/settings.json" || { printf '%sError:%s failed to copy profile settings.\n' "$red" "$reset" >&2; return 1; }
         printf '%sProfile "%s" installed successfully with settings.%s\n' "$green" "$profile" "$reset"
     else
         printf '%sProfile "%s" installed successfully. Settings were left unchanged.%s\n' "$green" "$profile" "$reset"
